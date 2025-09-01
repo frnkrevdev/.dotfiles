@@ -1,0 +1,30 @@
+# Ignore system-specific junk
+.DS_Store
+Thumbs.db
+
+# Ignore cache and temporary files
+.cache/
+local/share/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Ignore package managers and build artifacts
+node_modules/
+dist/
+build/
+
+# Ignore personal/sensitive stuff (if any)
+*.pem
+*.key
+*.crt
+*.token
+
+# Logs
+*.log
+
+# VSCode/JetBrains configs if you don’t want them synced
+.vscode/
+.idea/

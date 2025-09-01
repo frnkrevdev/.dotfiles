@@ -1,0 +1,37 @@
+format = """
+${custom.userhost}\
+${custom.cwd}\
+$git_branch\
+$git_status\
+
+$cmd_duration\
+$line_break\
+$character\
+"""
+
+[custom.userhost]
+command = "printf '\\033[1;32m%s\\033[0m\\033[1;31m@%s\\033[0m ' \"$USER\" \"$HOSTNAME\""    # or choose your own [usrname@hstname]
+shell = ["sh"]
+when = 'test ! -d .git && ! git rev-parse --is-inside-work-tree 2>/dev/null'
+ignore_timeout = true
+
+[custom.cwd]
+command = 'printf "\\033[1;36m%s\\033[0m " "$(pwd | sed "s|$HOME|~|")"'
+shell = ["sh"]
+when = "true"
+
+[battery]
+disabled = true
+
+#[directory]
+#style = "bold cyan"
+
+#[username]
+#style_user = "bold green"
+#format = "[$user]($style)"
+#show_always = true
+
+#[hostname]
+#style = "bold red"
+#ssh_only = false
+#format = "[@$hostname]($style)"
