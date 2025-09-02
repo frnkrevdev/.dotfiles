@@ -58,8 +58,6 @@ bindsym $mod+Shift+Return exec urxvt -e ~/.all_is_shell/urxvt-tmux.sh
 # MyApps
 bindsym $mod+Shift+m exec xterm -fg white -bg black mc
 
-## Screenshots (https://dev.to/dianjuar/i3wm-screenshot-shortcuts-3n7b)
-bindsym Print exec --no-startup-id /home/$USER/.all_is_shell/screenshot_with_dialog.sh
 
 # kill focused window
 bindsym $mod+Shift+q kill
