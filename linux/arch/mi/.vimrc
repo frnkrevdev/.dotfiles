@@ -2,7 +2,6 @@ filetype plugin indent on
 call plug#begin('~/.vim/plugged')
 
 " Autocomplete engine (CoC.nvim)
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'jiangmiao/auto-pairs'
 Plug 'preservim/nerdtree'
 Plug 'christoomey/vim-tmux-navigator'
@@ -15,7 +14,7 @@ set nocompatible
 syntax on
 set number
 set relativenumber
-"set cursorline
+set cursorline
 set tabstop=4 shiftwidth=4 expandtab
 set autoindent
 set smartindent
