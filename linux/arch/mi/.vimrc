@@ -1,32 +1,39 @@
 filetype plugin indent on
 call plug#begin('~/.vim/plugged')
 
-" Autocomplete engine (CoC.nvim)
+" Auto two parentheses, braces, backtick, square brackets, single/double quotes
 Plug 'jiangmiao/auto-pairs'
+
+" Integrated file explorer
 Plug 'preservim/nerdtree'
+
+" Switch panes across vim and tmux (<C-h,j,k,l>)
 Plug 'christoomey/vim-tmux-navigator'
 
 call plug#end()
 
 
-"ORIGINAL SETTINGS
+" ======= ORIGINAL SETTINGS =======
 set nocompatible
 syntax on
 set number
 set relativenumber
 set cursorline
-set tabstop=4 shiftwidth=4 expandtab
-set autoindent
+set tabstop=4 shiftwidth=4 softtabstop=4 expandtab
+"set autoindent
 set smartindent
-"Title modify
+
+" Title modify
 let &titlestring= expand('%:t') . ' (' . substitute(getcwd(), $HOME, '~', '') . ') - VIM'
 set title
-"Status bar
+" Status bar
 set laststatus=2
-"Color coding
+" Color coding
 set t_Co=256
+" Disable auto comment when entering new line 
+autocmd FileType * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
 
-"Syntax Highlighting
+" Syntax Highlighting
 hi Keyword cterm=bold
 hi Type cterm=bold ctermfg=Green
 hi Statement cterm=bold
@@ -35,8 +42,12 @@ hi Identifier ctermfg=Cyan
 hi PreProc cterm=bold ctermfg=Blue
 hi String cterm=bold ctermfg=Magenta
 hi Constant cterm=bold
+" ===============================
 
-"C/C++ Highlighting
+
+" ======= CUSTOMS (C/C++) =======
+"
+" C/C++ Highlighting
 hi cFormat cterm=bold ctermfg=Red
 hi cSpecial cterm=bold ctermfg=Red
 hi cSpecialCharacter cterm=bold ctermfg=Red
@@ -46,10 +57,30 @@ hi cComment cterm=bold ctermfg=208		"Dark Orange
 hi cStructure cterm=bold ctermfg=Cyan
 hi cppStructure cterm=bold ctermfg=202    "True orange
 
-"CUSTOMS
-"C/C++ Multiline comment
-autocmd FileType c,cpp setlocal formatoptions+=croql comments=s1:/*,mb:*,ex:*/
+" C/C++ Multiline comment (edited)
+"autocmd FileType c,cpp setlocal formatoptions+=croql comments=s1:/*,mb:*,ex:*/
+
+" Build and Run (C/C++)
+autocmd FileType c   setlocal makeprg=gcc\ -std=c17\ -Wall\ -Wextra\ -g\ %\ -o\ %<
+autocmd FileType cpp setlocal makeprg=g++\ -std=c++20\ -Wall\ -Wextra\ -g\ %\ -o\ %<
+
+" Show compiler errors in quickfix window
+set errorformat=%f:%l:%c:\ %m
+
+" Keybindings
+" Map <F5> to compile and run
+nnoremap <F5> :w<CR>:make<CR>:cwindow<CR>:!./%<<CR>
+" Map <F6> to just compile
+nnoremap <F6> :w<CR>:make<CR>:cwindow<CR>
+" Map <F7> to just run
+nnoremap <F7> :!./%<<CR>
+"
+" ==============================
+
+
 
 "KEYBINDINGS
+"VIM
+nnoremap <C-e> 12<C-e>
 "NERDTree
 nnoremap <C-b> :NERDTreeToggle<CR>
