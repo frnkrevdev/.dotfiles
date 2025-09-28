@@ -52,7 +52,7 @@ hi cFormat cterm=bold ctermfg=Red
 hi cSpecial cterm=bold ctermfg=Red
 hi cSpecialCharacter cterm=bold ctermfg=Red
 hi cCommentStart ctermfg=208
-hi cCommentL cterm=bold ctermfg=208
+hi cCommentL cterm=bold ctermfg=234 ctermbg=208
 hi cComment cterm=bold ctermfg=208		"Dark Orange
 hi cStructure cterm=bold ctermfg=Cyan
 hi cppStructure cterm=bold ctermfg=202    "True orange
