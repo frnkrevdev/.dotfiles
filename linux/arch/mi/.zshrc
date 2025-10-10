@@ -39,12 +39,14 @@ setopt SHARE_HISTORY
 eval "$(dircolors -b ~/.dircolors)"
 
 # Aliases
+# Basic
 alias ls='ls --color=auto'
 alias ll='ls -l --color=auto'
 alias la='ls -a --color=auto'
+alias lla='ls -la --color=auto'
 alias gs='git status'
-alias paclog="grep \"\\[ALPM\\] installed\" /var/log/pacman.log | awk '{gsub(/^\[/, \"\", \$1); gsub(/\\]\$/, \"\", \$1); print \$1, \"sudo pacman -S\", \$4}'"
-alias paclogd="grep '\[ALPM\] installed' /var/log/pacman.log"
+# Complex
+alias paclog="grep '\[ALPM\] installed' /var/log/pacman.log"
 alias pactlvol='pactl get-sink-volume @DEFAULT_SINK@'
 alias die='tmux kill-session'
 alias died='tmux kill-server'

@@ -20,7 +20,7 @@ set number
 set relativenumber
 set cursorline
 set tabstop=4 shiftwidth=4 softtabstop=4 expandtab
-"set autoindent
+set autoindent
 set smartindent
 
 " Title modify
@@ -79,8 +79,14 @@ nnoremap <F7> :!./%<<CR>
 
 
 
-"KEYBINDINGS
-"VIM
+" KEYBINDINGS
+
+" VIM
+" Creating cursor space
 nnoremap <C-e> 12<C-e>
-"NERDTree
+" F2 paste
+nnoremap <F2> :set paste<CR>"+p:set nopaste<CR>
+inoremap <F2> <C-o>:set paste<CR><C-o>"+p<C-o>:set nopaste<CR>
+
+" NERDTree
 nnoremap <C-b> :NERDTreeToggle<CR>
